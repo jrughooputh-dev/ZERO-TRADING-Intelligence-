@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZERO — Trading Reference</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --bg2: #111111;
+    --bg3: #1a1a1a;
+    --border: #2a2a2a;
+    --border2: #333333;
+    --text: #e8e6e0;
+    --text2: #9a9890;
+    --text3: #5a5856;
+    --gold: #d4a840;
+    --gold2: #f0c060;
+    --silver: #a8b4c0;
+    --green: #4a9a6a;
+    --green2: #5ab87a;
+    --green-bg: rgba(74,154,106,0.1);
+    --green-border: rgba(74,154,106,0.3);
+    --red: #c05050;
+    --red2: #d86060;
+    --red-bg: rgba(192,80,80,0.1);
+    --red-border: rgba(192,80,80,0.3);
+    --amber: #c8882a;
+    --amber-bg: rgba(200,136,42,0.1);
+    --amber-border: rgba(200,136,42,0.3);
+    --blue: #4a7ab0;
+    --blue-bg: rgba(74,122,176,0.1);
+    --blue-border: rgba(74,122,176,0.3);
+    --mono: 'Space Mono', monospace;
+    --sans: 'DM Sans', sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* HEADER */
+  .header {
+    border-bottom: 1px solid var(--border);
+    padding: 20px 20px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    background: var(--bg);
+    z-index: 100;
+  }
+
+  .logo {
+    font-family: var(--mono);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+  }
+
+  .logo span {
+    color: var(--text3);
+    font-size: 11px;
+    display: block;
+    letter-spacing: 0.12em;
+    margin-top: 1px;
+  }
+
+  .header-score {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text3);
+    text-align: right;
+    letter-spacing: 0.06em;
+  }
+
+  /* NAV TABS */
+  .nav {
+    display: flex;
+    gap: 0;
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .nav::-webkit-scrollbar { display: none; }
+
+  .nav-btn {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    padding: 12px 16px;
+    border: none;
+    background: none;
+    color: var(--text3);
+    cursor: pointer;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: all 0.15s;
+    text-transform: uppercase;
+  }
+  .nav-btn:hover { color: var(--text2); }
+  .nav-btn.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+  /* PANELS */
+  .panel { display: none; padding: 20px; max-width: 800px; margin: 0 auto; }
+  .panel.active { display: block; }
+
+  /* SECTION */
+  .section { margin-bottom: 24px; }
+
+  .section-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: 10px;
+  }
+
+  /* TIMEFRAME CARDS */
+  .tf-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 8px;
+    overflow: hidden;
+    transition: border-color 0.15s;
+  }
+  .tf-card:hover { border-color: var(--border2); }
+
+  .tf-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .tf-badge {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.06em;
+    min-width: 42px;
+    text-align: center;
+  }
+  .tf-badge.weekly  { background: rgba(212,168,64,0.15); color: var(--gold); }
+  .tf-badge.daily   { background: rgba(74,122,176,0.15); color: var(--blue); }
+  .tf-badge.four-h  { background: rgba(74,154,106,0.15); color: var(--green); }
+  .tf-badge.one-h   { background: rgba(200,136,42,0.15); color: var(--amber); }
+  .tf-badge.fifteen { background: rgba(168,180,192,0.15); color: var(--silver); }
+
+  .tf-title {
+    font-size: 14px;
+    font-weight: 500;
+    flex: 1;
+  }
+
+  .tf-function {
+    font-size: 11px;
+    color: var(--text3);
+    font-family: var(--mono);
+    letter-spacing: 0.04em;
+  }
+
+  .tf-chevron {
+    color: var(--text3);
+    font-size: 10px;
+    transition: transform 0.2s;
+  }
+  .tf-card.open .tf-chevron { transform: rotate(90deg); }
+
+  .tf-body {
+    display: none;
+    padding: 0 14px 14px;
+    border-top: 1px solid var(--border);
+  }
+  .tf-card.open .tf-body { display: block; }
+
+  .tf-body-inner { padding-top: 12px; }
+
+  .tf-when {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: var(--bg3);
+    color: var(--text3);
+    padding: 3px 8px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+  }
+
+  .tf-body p {
+    font-size: 13px;
+    color: var(--text2);
+    line-height: 1.6;
+    margin-bottom: 8px;
+  }
+
+  .tf-body ul {
+    list-style: none;
+    padding: 0;
+  }
+  .tf-body ul li {
+    font-size: 13px;
+    color: var(--text2);
+    padding: 4px 0 4px 16px;
+    position: relative;
+    line-height: 1.5;
+  }
+  .tf-body ul li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--text3);
+    font-family: var(--mono);
+  }
+
+  .rule-box {
+    background: var(--bg3);
+    border-left: 2px solid var(--gold);
+    padding: 10px 12px;
+    border-radius: 0 6px 6px 0;
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--gold2);
+    font-family: var(--mono);
+    line-height: 1.5;
+  }
+
+  /* CHECKLIST */
+  .checklist-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .checklist-item:last-child { border-bottom: none; }
+
+  .check-box {
+    width: 20px;
+    height: 20px;
+    border: 1.5px solid var(--border2);
+    border-radius: 4px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.15s;
+    background: var(--bg);
+  }
+  .check-box.checked {
+    background: var(--green);
+    border-color: var(--green);
+  }
+  .check-box.checked::after {
+    content: '✓';
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .check-content { flex: 1; }
+  .check-num {
+    font-family: var(--mono);
+    font-size: 9px;
+    color: var(--text3);
+    letter-spacing: 0.08em;
+    margin-bottom: 2px;
+  }
+  .check-text {
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.5;
+    font-weight: 500;
+  }
+  .check-sub {
+    font-size: 11px;
+    color: var(--text3);
+    margin-top: 2px;
+    line-height: 1.4;
+  }
+
+  .score-bar {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+    margin-top: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .score-display {
+    font-family: var(--mono);
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--gold);
+    min-width: 70px;
+  }
+  .score-display span { font-size: 14px; color: var(--text3); }
+  .score-verdict {
+    font-size: 13px;
+    flex: 1;
+  }
+  .score-verdict.pass { color: var(--green2); }
+  .score-verdict.fail { color: var(--red2); }
+  .score-verdict.warn { color: var(--amber); }
+
+  .reset-btn {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    padding: 8px 14px;
+    background: var(--bg3);
+    border: 1px solid var(--border2);
+    color: var(--text3);
+    border-radius: 6px;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.15s;
+  }
+  .reset-btn:hover { color: var(--text); border-color: var(--text3); }
+
+  /* WORKFLOW STEPS */
+  .workflow-step {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 0;
+  }
+
+  .workflow-line-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .step-dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .step-connector {
+    width: 1px;
+    flex: 1;
+    min-height: 20px;
+    background: var(--border);
+    margin: 4px 0;
+  }
+
+  .workflow-content {
+    padding-bottom: 20px;
+    padding-top: 4px;
+    flex: 1;
+  }
+
+  .workflow-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .workflow-sub {
+    font-size: 12px;
+    color: var(--text3);
+    font-family: var(--mono);
+    letter-spacing: 0.04em;
+    margin-bottom: 8px;
+  }
+
+  .workflow-body {
+    font-size: 13px;
+    color: var(--text2);
+    line-height: 1.6;
+  }
+
+  .workflow-body ul {
+    list-style: none;
+    padding: 0;
+    margin-top: 6px;
+  }
+  .workflow-body ul li {
+    padding: 3px 0 3px 14px;
+    position: relative;
+    color: var(--text2);
+  }
+  .workflow-body ul li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: var(--text3);
+  }
+
+  /* SIGNAL CARDS */
+  .signal-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  @media (max-width: 480px) { .signal-grid { grid-template-columns: 1fr; } }
+
+  .signal-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px;
+  }
+
+  .signal-card.green { border-color: var(--green-border); background: var(--green-bg); }
+  .signal-card.red   { border-color: var(--red-border);   background: var(--red-bg);   }
+  .signal-card.amber { border-color: var(--amber-border); background: var(--amber-bg); }
+  .signal-card.blue  { border-color: var(--blue-border);  background: var(--blue-bg);  }
+
+  .signal-name {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    margin-bottom: 6px;
+  }
+  .signal-card.green .signal-name { color: var(--green2); }
+  .signal-card.red   .signal-name { color: var(--red2);   }
+  .signal-card.amber .signal-name { color: var(--amber);  }
+  .signal-card.blue  .signal-name { color: var(--silver); }
+
+  .signal-desc {
+    font-size: 12px;
+    color: var(--text2);
+    line-height: 1.5;
+  }
+
+  /* RISK CALC */
+  .calc-box {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+  }
+
+  .calc-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .calc-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text3);
+    width: 100px;
+    flex-shrink: 0;
+  }
+
+  .calc-input {
+    flex: 1;
+    background: var(--bg3);
+    border: 1px solid var(--border2);
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .calc-input:focus { border-color: var(--gold); }
+
+  .calc-result {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-top: 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .calc-result-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text3);
+  }
+
+  .calc-result-value {
+    font-family: var(--mono);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  /* INSTRUMENT PANEL */
+  .instrument-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 6px;
+  }
+
+  .inst-badge {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text3);
+    background: var(--bg3);
+    padding: 3px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.04em;
+    min-width: 72px;
+    text-align: center;
+  }
+
+  .inst-name { font-size: 13px; color: var(--text2); flex: 1; }
+
+  .inst-group {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    color: var(--text3);
+    text-transform: uppercase;
+  }
+
+  .group-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin: 14px 0 6px;
+  }
+
+  /* TRUTH CARDS */
+  .truth-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-bottom: 8px;
+  }
+
+  .truth-num {
+    font-family: var(--mono);
+    font-size: 9px;
+    color: var(--text3);
+    letter-spacing: 0.1em;
+    margin-bottom: 4px;
+  }
+
+  .truth-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--gold2);
+    margin-bottom: 6px;
+  }
+
+  .truth-body {
+    font-size: 13px;
+    color: var(--text2);
+    line-height: 1.6;
+  }
+
+  /* FOOTER */
+  .footer {
+    border-top: 1px solid var(--border);
+    padding: 16px 20px;
+    text-align: center;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text3);
+    letter-spacing: 0.08em;
+    margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="logo">ZERO <span>TRADING REFERENCE · v1.0</span></div>
+  <div class="header-score">SWING TRADING<br>METHODOLOGY</div>
+</div>
+
+<nav class="nav">
+  <button class="nav-btn active" onclick="showPanel('timeframes')">Timeframes</button>
+  <button class="nav-btn" onclick="showPanel('checklist')">Checklist</button>
+  <button class="nav-btn" onclick="showPanel('workflow')">Workflow</button>
+  <button class="nav-btn" onclick="showPanel('signals')">Signals</button>
+  <button class="nav-btn" onclick="showPanel('risk')">Risk Calc</button>
+  <button class="nav-btn" onclick="showPanel('watchlist')">Watchlist</button>
+  <button class="nav-btn" onclick="showPanel('truths')">Truths</button>
+</nav>
+
+<!-- TIMEFRAMES PANEL -->
+<div id="panel-timeframes" class="panel active">
+
+  <div class="section">
+    <div class="section-label">Timeframe Hierarchy — Top Down</div>
+
+    <div class="tf-card" id="tf-weekly">
+      <div class="tf-header" onclick="toggleTF('tf-weekly')">
+        <span class="tf-badge weekly">W</span>
+        <span class="tf-title">Weekly Chart</span>
+        <span class="tf-function">Direction</span>
+        <span class="tf-chevron">▶</span>
+      </div>
+      <div class="tf-body">
+        <div class="tf-body-inner">
+          <div class="tf-when">Once per week — Sunday</div>
+          <p>The weekly chart is your permission slip. It defines the dominant trend. You never trade against it.</p>
+          <ul>
+            <li>Identify the dominant trend: higher highs + higher lows = uptrend</li>
+            <li>Mark major support and resistance levels — levels respected over months</li>
+            <li>Identify long-term Fibonacci zones from the last major swing</li>
+            <li>Assess: are we trending or range-bound?</li>
+          </ul>
+          <div class="rule-box">IRON RULE: Never take a trade that fights the weekly direction. If weekly says down, you do not buy. Period.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tf-card" id="tf-daily">
+      <div class="tf-header" onclick="toggleTF('tf-daily')">
+        <span class="tf-badge daily">D</span>
+        <span class="tf-title">Daily Chart</span>
+        <span class="tf-function">Setup — your main chart</span>
+        <span class="tf-chevron">▶</span>
+      </div>
+      <div class="tf-body">
+        <div class="tf-body-inner">
+          <div class="tf-when">Once or twice per day — evening + before open</div>
+          <p>This is where you identify and plan the trade. The daily tells you WHAT to trade and WHERE the entry zone is.</p>
+          <ul>
+            <li>Confirm daily trend aligns with weekly bias</li>
+            <li>Identify pullbacks or consolidations within the trend</li>
+            <li>Mark EMAs (21, 50, 200) and Fibonacci levels (38.2%, 50%, 61.8%)</li>
+            <li>Look for reversal candles at key levels: hammer, engulfing, pin bar</li>
+            <li>RSI in uptrend: look for entries when RSI pulls back to 40–55 zone</li>
+            <li>MACD histogram turning positive at support = entry confirmation</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="tf-card" id="tf-4h">
+      <div class="tf-header" onclick="toggleTF('tf-4h')">
+        <span class="tf-badge four-h">4H</span>
+        <span class="tf-title">4-Hour Chart</span>
+        <span class="tf-function">Confirmation</span>
+        <span class="tf-chevron">▶</span>
+      </div>
+      <div class="tf-body">
+        <div class="tf-body-inner">
+          <div class="tf-when">When price is near the daily zone</div>
+          <p>The 4H confirms price is behaving correctly when it arrives at the daily zone. It is the green light to drop to the 1H.</p>
+          <ul>
+            <li>Price has reached the daily entry zone — is it holding?</li>
+            <li>Watch for rejection wicks and slowing momentum</li>
+            <li>Is price making a genuine pullback or a structural break?</li>
+            <li>Narrow the potential entry window</li>
+          </ul>
+          <div class="rule-box">The 4H confirms the setup is alive. It does NOT trigger the entry. That is the 1H's job.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tf-card" id="tf-1h">
+      <div class="tf-header" onclick="toggleTF('tf-1h')">
+        <span class="tf-badge one-h">1H</span>
+        <span class="tf-title">1-Hour Chart</span>
+        <span class="tf-function">Entry Trigger</span>
+        <span class="tf-chevron">▶</span>
+      </div>
+      <div class="tf-body">
+        <div class="tf-body-inner">
+          <div class="tf-when">When 4H confirms setup is live</div>
+          <p>This is where you pull the trigger. The 1H gives a tighter stop and better risk-reward than the 4H.</p>
+          <ul>
+            <li>Wait for a bullish reversal candle to CLOSE at or near the entry zone</li>
+            <li>Confirm 1H structure is turning: minor downtrend line broken, or higher low forms</li>
+            <li>Define your exact entry price and stop loss at this timeframe's precision</li>
+            <li>Calculate position size using the tighter 1H stop distance</li>
+          </ul>
+          <div class="rule-box">Stop loss is placed below the 1H candle structure — not the 4H structure. This is what makes entries tighter.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tf-card" id="tf-15m">
+      <div class="tf-header" onclick="toggleTF('tf-15m')">
+        <span class="tf-badge fifteen">15M</span>
+        <span class="tf-title">15-Minute Chart</span>
+        <span class="tf-function">Fakeout Filter — read only</span>
+        <span class="tf-chevron">▶</span>
+      </div>
+      <div class="tf-body">
+        <div class="tf-body-inner">
+          <div class="tf-when">Only when 1H entry is imminent</div>
+          <p>One job only: detect whether the move into your entry zone is a genuine reversal or a liquidity sweep (stop hunt).</p>
+          <ul>
+            <li>Price wicks sharply below your support zone — this is the stop hunt</li>
+            <li>The next candle reverses and closes back above the level</li>
+            <li>Close back above = sweep confirmed = safe to enter on 1H signal</li>
+            <li>Price breaking down cleanly with full body closes = genuine breakdown, do NOT enter</li>
+          </ul>
+          <div class="rule-box">NEVER enter directly off a 15M signal. NEVER manage positions off the 15M. Read only. Fakeout detection only.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- CHECKLIST PANEL -->
+<div id="panel-checklist" class="panel">
+  <div class="section">
+    <div class="section-label">Entry Checklist — Long Trade</div>
+    <div id="checklist-items"></div>
+    <div class="score-bar">
+      <div class="score-display" id="score-display">0 <span>/ 11</span></div>
+      <div class="score-verdict" id="score-verdict" style="color: var(--text3)">Check each condition before entering.</div>
+      <button class="reset-btn" onclick="resetChecklist()">Reset</button>
+    </div>
+  </div>
+</div>
+
+<!-- WORKFLOW PANEL -->
+<div id="panel-workflow" class="panel">
+  <div class="section">
+    <div class="section-label">Daily Routine — Step by Step</div>
+
+    <div class="workflow-step">
+      <div class="workflow-line-wrap">
+        <div class="step-dot" style="background: rgba(212,168,64,0.15); color: var(--gold);">S</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="workflow-content">
+        <div class="workflow-title">Sunday Weekly Review</div>
+        <div class="workflow-sub">45 min — before markets open</div>
+        <div class="workflow-body">
+          <ul>
+            <li>Check weekly chart of all 14 watchlist instruments</li>
+            <li>Identify trend direction for each: up, down, or sideways</li>
+            <li>Mark major weekly support and resistance levels</li>
+            <li>Flag instruments setting up for potential daily entries this week</li>
+            <li>Review upcoming high-impact economic events (Forex Factory)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="workflow-step">
+      <div class="workflow-line-wrap">
+        <div class="step-dot" style="background: rgba(74,122,176,0.15); color: var(--blue);">1</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="workflow-content">
+        <div class="workflow-title">Pre-Session Check</div>
+        <div class="workflow-sub">30 min before market open — daily</div>
+        <div class="workflow-body">
+          <ul>
+            <li>Check overnight news, geopolitical events, central bank commentary</li>
+            <li>Review open positions: are stops and targets still appropriate?</li>
+            <li>Scan watchlist Daily charts for new setups forming</li>
+            <li>Review economic calendar for today's events</li>
+            <li>Decide: which setups are actionable today?</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="workflow-step">
+      <div class="workflow-line-wrap">
+        <div class="step-dot" style="background: rgba(74,154,106,0.15); color: var(--green);">2</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="workflow-content">
+        <div class="workflow-title">Daily Chart Scan</div>
+        <div class="workflow-sub">Evening — 15–20 min</div>
+        <div class="workflow-body">
+          <ul>
+            <li>Check daily charts of flagged instruments</li>
+            <li>Has price reached an entry zone?</li>
+            <li>Are indicators aligned — RSI range, EMA structure?</li>
+            <li>Is there a reversal candle forming?</li>
+            <li>If yes → set an alert at the top of the support zone and prepare to watch the 4H</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="workflow-step">
+      <div class="workflow-line-wrap">
+        <div class="step-dot" style="background: rgba(200,136,42,0.15); color: var(--amber);">3</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="workflow-content">
+        <div class="workflow-title">Alert Fires → 4H Execution Check</div>
+        <div class="workflow-sub">When alert fires during session</div>
+        <div class="workflow-body">
+          <ul>
+            <li>Open the 4H chart — is price at the zone and behaving correctly?</li>
+            <li>Is momentum slowing? Any rejection wicks forming?</li>
+            <li>Define entry price, stop, and target</li>
+            <li>Calculate position size before touching anything</li>
+            <li>If 4H confirms → move to the 1H trigger</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="workflow-step">
+      <div class="workflow-line-wrap">
+        <div class="step-dot" style="background: rgba(212,168,64,0.2); color: var(--gold2);">4</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="workflow-content">
+        <div class="workflow-title">1H Entry + 15M Filter</div>
+        <div class="workflow-sub">Before pulling the trigger</div>
+        <div class="workflow-body">
+          <ul>
+            <li>Check 15M: did price spike below support and snap back? = liquidity sweep = good</li>
+            <li>Check 15M: is price breaking down cleanly with full body closes? = genuine break = stand aside</li>
+            <li>Wait for a bullish reversal candle to CLOSE on the 1H at the zone</li>
+            <li>Enter. Stop already defined. Target already defined. Size already calculated.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="workflow-step">
+      <div class="workflow-line-wrap">
+        <div class="step-dot" style="background: rgba(192,80,80,0.15); color: var(--red2);">5</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="workflow-content">
+        <div class="workflow-title">Trade Management</div>
+        <div class="workflow-sub">After entry — check once or twice daily max</div>
+        <div class="workflow-body">
+          <ul>
+            <li>At 1R profit: move stop to breakeven — trade is now risk-free</li>
+            <li>At 2R profit: take 50% off the table — lock in the win</li>
+            <li>Trail remaining position with 21 EMA on the daily or 2× ATR trailing stop</li>
+            <li>Do NOT watch price tick by tick — you will make emotional decisions</li>
+            <li>Never move the stop further away from entry</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="workflow-step">
+      <div class="workflow-line-wrap">
+        <div class="step-dot" style="background: var(--bg3); color: var(--text3);">6</div>
+        <div class="step-connector" style="opacity: 0;"></div>
+      </div>
+      <div class="workflow-content">
+        <div class="workflow-title">Exit and Journal</div>
+        <div class="workflow-sub">After every trade closes</div>
+        <div class="workflow-body">
+          <ul>
+            <li>Record: entry, stop, target, outcome, reason for entry, emotional state</li>
+            <li>Write the lesson — even if you followed the rules perfectly</li>
+            <li>Review journal weekly to identify patterns in wins and losses</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- SIGNALS PANEL -->
+<div id="panel-signals" class="panel">
+
+  <div class="section">
+    <div class="section-label">ZERO Indicator Panel — How to Read It</div>
+    <div class="signal-grid">
+      <div class="signal-card green">
+        <div class="signal-name">SIGNAL: LONG ▲</div>
+        <div class="signal-desc">All timeframes aligned bullish. Score 5/5. Price IN ZONE. This is a qualified setup. Run the full entry checklist before entering.</div>
+      </div>
+      <div class="signal-card red">
+        <div class="signal-name">SIGNAL: SHORT ▼</div>
+        <div class="signal-desc">All timeframes aligned bearish. Score 5/5. Price IN ZONE. Qualified short setup. Run the full entry checklist before entering.</div>
+      </div>
+      <div class="signal-card amber">
+        <div class="signal-name">SIGNAL: WAIT</div>
+        <div class="signal-desc">Timeframes are conflicted, score below 5/5, or price is OUTSIDE the zone. Do nothing. Close the chart. Check again later.</div>
+      </div>
+      <div class="signal-card blue">
+        <div class="signal-name">ZONE: OUTSIDE</div>
+        <div class="signal-desc">Price has not reached the entry zone yet. Set a price alert at the top of the support zone. Come back when the alert fires.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Score Meanings</div>
+    <div class="tf-card"><div class="tf-header">
+      <span class="tf-badge" style="background: rgba(74,154,106,0.15); color: var(--green);">5/5</span>
+      <span class="tf-title" style="font-size:13px;">All timeframes agree — setup is valid</span>
+    </div></div>
+    <div class="tf-card"><div class="tf-header">
+      <span class="tf-badge" style="background: rgba(200,136,42,0.15); color: var(--amber);">4/5</span>
+      <span class="tf-title" style="font-size:13px;">Minor conflict — proceed with caution, check which timeframe disagrees</span>
+    </div></div>
+    <div class="tf-card"><div class="tf-header">
+      <span class="tf-badge" style="background: rgba(192,80,80,0.15); color: var(--red);">3/5</span>
+      <span class="tf-title" style="font-size:13px;">Conflicted — do not trade, wait for alignment</span>
+    </div></div>
+    <div class="tf-card"><div class="tf-header">
+      <span class="tf-badge" style="background: rgba(192,80,80,0.2); color: var(--red2);">≤2/5</span>
+      <span class="tf-title" style="font-size:13px;">No trade. Market is not giving a clear direction.</span>
+    </div></div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Bullish Reversal Candles — What to Look For</div>
+    <div class="truth-card">
+      <div class="truth-title" style="font-size:13px;">Hammer</div>
+      <div class="truth-body">Small body at top, long lower wick (min 2× body length). Sellers pushed price down hard, buyers reclaimed it. Strong buying at support.</div>
+    </div>
+    <div class="truth-card">
+      <div class="truth-title" style="font-size:13px;">Bullish Engulfing</div>
+      <div class="truth-body">Second candle's body completely engulfs the prior bearish candle. Aggressive buyers overpowered sellers. Most powerful when at a key level.</div>
+    </div>
+    <div class="truth-card">
+      <div class="truth-title" style="font-size:13px;">Pin Bar</div>
+      <div class="truth-body">Long tail, small body near one end. Bullish pin bar has a long lower tail — price tried to go lower, was violently rejected.</div>
+    </div>
+    <div class="truth-card">
+      <div class="truth-title" style="font-size:13px;">Morning Star</div>
+      <div class="truth-body">Three candles: bearish → small indecision doji → strong bullish. Marks reversal from pullback lows. Needs all three candles to confirm.</div>
+    </div>
+  </div>
+</div>
+
+<!-- RISK CALC PANEL -->
+<div id="panel-risk" class="panel">
+  <div class="section">
+    <div class="section-label">Position Size Calculator</div>
+    <div class="calc-box">
+      <div class="calc-row">
+        <div class="calc-label">Account ($)</div>
+        <input class="calc-input" id="c-account" type="number" value="200" placeholder="200" oninput="calcPosition()">
+      </div>
+      <div class="calc-row">
+        <div class="calc-label">Risk %</div>
+        <input class="calc-input" id="c-risk" type="number" value="1" placeholder="1" step="0.1" oninput="calcPosition()">
+      </div>
+      <div class="calc-row">
+        <div class="calc-label">Entry Price</div>
+        <input class="calc-input" id="c-entry" type="number" placeholder="72.94" step="0.01" oninput="calcPosition()">
+      </div>
+      <div class="calc-row">
+        <div class="calc-label">Stop Price</div>
+        <input class="calc-input" id="c-stop" type="number" placeholder="70.00" step="0.01" oninput="calcPosition()">
+      </div>
+
+      <div class="calc-result" style="margin-bottom: 8px;">
+        <div>
+          <div class="calc-result-label">Max Risk</div>
+          <div style="font-size: 12px; color: var(--text3); margin-top: 2px;" id="c-maxrisk">—</div>
+        </div>
+        <div class="calc-result-value" id="c-maxrisk-val">—</div>
+      </div>
+      <div class="calc-result" style="margin-bottom: 8px;">
+        <div>
+          <div class="calc-result-label">Stop Distance</div>
+          <div style="font-size: 12px; color: var(--text3); margin-top: 2px;" id="c-stopdist-label">entry − stop</div>
+        </div>
+        <div class="calc-result-value" id="c-stopdist">—</div>
+      </div>
+      <div class="calc-result">
+        <div>
+          <div class="calc-result-label">Position Size (units)</div>
+          <div style="font-size: 12px; color: var(--text3); margin-top: 2px;">round down to whole units</div>
+        </div>
+        <div class="calc-result-value" id="c-size">—</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Risk Rules — Non-Negotiable</div>
+    <div class="truth-card">
+      <div class="truth-title" style="font-size:12px; color: var(--red2);">Never exceed 1–2% account risk per trade</div>
+      <div class="truth-body">At $200 CAD → max risk per trade is $2–4 CAD. This keeps you in the game across losing streaks.</div>
+    </div>
+    <div class="truth-card">
+      <div class="truth-title" style="font-size:12px; color: var(--red2);">Minimum 1:2 risk-to-reward — target 1:3 to 1:6</div>
+      <div class="truth-body">If the setup does not offer at least 1:2 before accounting for the stop, skip it. No exceptions.</div>
+    </div>
+    <div class="truth-card">
+      <div class="truth-title" style="font-size:12px; color: var(--red2);">Never move stop further from entry</div>
+      <div class="truth-body">"Giving it more room" is how small losses become account killers. The stop is where it is for a reason.</div>
+    </div>
+    <div class="truth-card">
+      <div class="truth-title" style="font-size:12px; color: var(--red2);">Maximum 3–4 open trades simultaneously</div>
+      <div class="truth-body">At $200 CAD: 1 trade at a time. Correlation risk is real. Focus beats diversification at this account size.</div>
+    </div>
+  </div>
+</div>
+
+<!-- WATCHLIST PANEL -->
+<div id="panel-watchlist" class="panel">
+  <div class="section">
+    <div class="section-label">Active Watchlist — OANDA</div>
+
+    <div class="group-label">Metals</div>
+    <div class="instrument-row"><span class="inst-badge">XAGUSD</span><span class="inst-name">Silver / US Dollar</span><span class="inst-group">Primary</span></div>
+    <div class="instrument-row"><span class="inst-badge">XAUUSD</span><span class="inst-name">Gold / US Dollar</span><span class="inst-group">Primary</span></div>
+    <div class="instrument-row"><span class="inst-badge">XCUUSD</span><span class="inst-name">Copper / US Dollar</span><span class="inst-group">Metal</span></div>
+
+    <div class="group-label">Energy</div>
+    <div class="instrument-row"><span class="inst-badge">WTICOUSD</span><span class="inst-name">WTI Crude Oil / USD</span><span class="inst-group">Energy</span></div>
+    <div class="instrument-row"><span class="inst-badge">BCOUSD</span><span class="inst-name">Brent Crude Oil / USD</span><span class="inst-group">Energy</span></div>
+
+    <div class="group-label">Agriculture</div>
+    <div class="instrument-row"><span class="inst-badge">WHEATUSD</span><span class="inst-name">Wheat / US Dollar</span><span class="inst-group">Agri</span></div>
+    <div class="instrument-row"><span class="inst-badge">CORNUSD</span><span class="inst-name">Corn / US Dollar</span><span class="inst-group">Agri</span></div>
+
+    <div class="group-label">FX Majors</div>
+    <div class="instrument-row"><span class="inst-badge">USDCAD</span><span class="inst-name">US Dollar / Canadian Dollar</span><span class="inst-group">FX</span></div>
+    <div class="instrument-row"><span class="inst-badge">USDJPY</span><span class="inst-name">US Dollar / Japanese Yen</span><span class="inst-group">FX</span></div>
+
+    <div class="group-label">FX Crosses</div>
+    <div class="instrument-row"><span class="inst-badge">NZDJPY</span><span class="inst-name">New Zealand Dollar / Yen</span><span class="inst-group">Cross</span></div>
+    <div class="instrument-row"><span class="inst-badge">EURTRY</span><span class="inst-name">Euro / Turkish Lira</span><span class="inst-group">Cross</span></div>
+    <div class="instrument-row"><span class="inst-badge">GBPJPY</span><span class="inst-name">British Pound / Yen</span><span class="inst-group">Cross</span></div>
+    <div class="instrument-row"><span class="inst-badge">SGDCHF</span><span class="inst-name">Singapore Dollar / Swiss Franc</span><span class="inst-group">Cross</span></div>
+    <div class="instrument-row"><span class="inst-badge">EURGBP</span><span class="inst-name">Euro / British Pound</span><span class="inst-group">Cross</span></div>
+  </div>
+</div>
+
+<!-- TRUTHS PANEL -->
+<div id="panel-truths" class="panel">
+  <div class="section">
+    <div class="section-label">ZERO's Hierarchy of Truths</div>
+
+    <div class="truth-card">
+      <div class="truth-num">TRUTH 01</div>
+      <div class="truth-title">The trend is your employer</div>
+      <div class="truth-body">Trade in the direction the market is already moving. The trend is not a prediction — it is evidence of institutional order flow. Your job is to align with it.</div>
+    </div>
+
+    <div class="truth-card">
+      <div class="truth-num">TRUTH 02</div>
+      <div class="truth-title">Price goes where liquidity is</div>
+      <div class="truth-body">Price seeks clusters of stop losses. Large clusters exist below obvious support and above obvious resistance. Smart money sweeps these before the real move. Sweeps are entry opportunities, not exit signals.</div>
+    </div>
+
+    <div class="truth-card">
+      <div class="truth-num">TRUTH 03</div>
+      <div class="truth-title">Risk management is the only edge that never disappears</div>
+      <div class="truth-body">A trader who risks 1% per trade and wins 45% of the time with 1:3 R/R is profitable indefinitely. The math does not lie. A trading edge can deteriorate. Risk management never does.</div>
+    </div>
+
+    <div class="truth-card">
+      <div class="truth-num">TRUTH 04</div>
+      <div class="truth-title">Waiting is a position</div>
+      <div class="truth-body">Cash is a position. Not every hour of the market is an opportunity. Most of the time the highest-quality action is no action. Patience is capital preservation.</div>
+    </div>
+
+    <div class="truth-card">
+      <div class="truth-num">TRUTH 05</div>
+      <div class="truth-title">One hundred trades, not one trade</div>
+      <div class="truth-body">No single trade defines anything. One loss is irrelevant. One win is irrelevant. Think in sequences of 100 trades. The question is never "did this trade win?" — it is "is my process creating positive expectancy across many trades?"</div>
+    </div>
+
+    <div class="truth-card">
+      <div class="truth-num">TRUTH 06</div>
+      <div class="truth-title">News is price in disguise</div>
+      <div class="truth-body">Every news event that moves a market is a catalyst for capital reallocation. Read the flow, not the headline. The headline is noise. The capital movement is the signal.</div>
+    </div>
+
+    <div class="truth-card">
+      <div class="truth-num">TRUTH 07</div>
+      <div class="truth-title">Your job ends when you place the trade correctly</div>
+      <div class="truth-body">After a properly planned trade is executed — correct setup, correct size, stop in place, target set — ZERO's job is done. Interfering with an open trade based on fear or hope is not trading. It is emotional interference with a mathematical process.</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Common Mistakes to Eliminate</div>
+    <div class="truth-card" style="border-color: var(--red-border);">
+      <div class="truth-body" style="color: var(--text2);">
+        <div style="margin-bottom: 8px;">❌ &nbsp;Entering at resistance instead of support — buying because price is moving, not because it's at a planned level</div>
+        <div style="margin-bottom: 8px;">❌ &nbsp;Chasing after missing the entry — the setup was valid, you hesitated, you bought the top</div>
+        <div style="margin-bottom: 8px;">❌ &nbsp;Moving the stop further away — "I'll give it more room" = how small losses become account killers</div>
+        <div style="margin-bottom: 8px;">❌ &nbsp;Exiting early on winners out of fear — cutting a 1R winner when the target was 3R destroys your edge</div>
+        <div style="margin-bottom: 8px;">❌ &nbsp;Overtrading — taking mediocre setups out of boredom</div>
+        <div style="margin-bottom: 8px;">❌ &nbsp;Ignoring the weekly trend — the weekly always wins eventually</div>
+        <div>❌ &nbsp;Trading without a written plan — if you don't have entry, stop, and target defined before entering, you are gambling</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">ZERO — built on the truth that markets are won by those who can think clearly when others cannot<br>v1.0 · April 2026 · Ninth Protocol</div>
+
+<script>
+  const checks = [
+    { text: "Weekly trend direction confirmed", sub: "Higher highs + higher lows on the weekly. No trade against weekly direction." },
+    { text: "Daily shows price at a planned entry zone", sub: "EMA, Fibonacci level, or horizontal support. Not in no-man's land." },
+    { text: "Entry zone has confluence", sub: "At least two factors agree: EMA + Fibonacci, or S/R + EMA, etc." },
+    { text: "RSI on daily in productive range", sub: "Long: RSI 40–55 on uptrend pullback. Short: RSI 45–60 on downtrend rally." },
+    { text: "Volume declining on pullback", sub: "Sellers are losing conviction. Not an aggressive breakdown." },
+    { text: "Reversal candle forming on daily or 4H", sub: "Hammer, bullish engulfing, pin bar, or morning star at the zone." },
+    { text: "4H confirms setup is alive", sub: "Momentum slowing, rejection wicks, structure holding at the zone." },
+    { text: "1H trigger has fired", sub: "Bullish reversal candle has CLOSED on the 1H at or near the entry zone." },
+    { text: "15M read complete", sub: "Liquidity sweep confirmed and recovered OR no fakeout present. Clean breakdown = stand aside." },
+    { text: "Entry price, stop, target, and position size all defined", sub: "Cannot enter without all four numbers written down." },
+    { text: "No major news event within 24 hours", sub: "Check Forex Factory. High-impact events can gap through your stop." }
+  ];
+
+  let checked = new Array(11).fill(false);
+
+  function buildChecklist() {
+    const el = document.getElementById('checklist-items');
+    el.innerHTML = '';
+    checks.forEach((c, i) => {
+      const div = document.createElement('div');
+      div.className = 'checklist-item';
+      div.innerHTML = `
+        <div class="check-box ${checked[i] ? 'checked' : ''}" id="cb-${i}" onclick="toggleCheck(${i})"></div>
+        <div class="check-content">
+          <div class="check-num">CONDITION ${String(i+1).padStart(2,'0')}</div>
+          <div class="check-text">${c.text}</div>
+          <div class="check-sub">${c.sub}</div>
+        </div>`;
+      el.appendChild(div);
+    });
+    updateScore();
+  }
+
+  function toggleCheck(i) {
+    checked[i] = !checked[i];
+    const el = document.getElementById(`cb-${i}`);
+    el.classList.toggle('checked', checked[i]);
+    updateScore();
+  }
+
+  function updateScore() {
+    const score = checked.filter(Boolean).length;
+    document.getElementById('score-display').innerHTML = `${score} <span>/ 11</span>`;
+    const verdict = document.getElementById('score-verdict');
+    if (score === 11) {
+      verdict.textContent = 'All conditions met. You may enter.';
+      verdict.className = 'score-verdict pass';
+    } else if (score >= 9) {
+      verdict.textContent = `${11 - score} condition(s) unmet. Review before entering.`;
+      verdict.className = 'score-verdict warn';
+    } else {
+      verdict.textContent = 'Setup does not qualify. Wait for alignment.';
+      verdict.className = 'score-verdict fail';
+    }
+  }
+
+  function resetChecklist() {
+    checked = new Array(11).fill(false);
+    buildChecklist();
+  }
+
+  function calcPosition() {
+    const account = parseFloat(document.getElementById('c-account').value) || 0;
+    const risk = parseFloat(document.getElementById('c-risk').value) || 0;
+    const entry = parseFloat(document.getElementById('c-entry').value) || 0;
+    const stop = parseFloat(document.getElementById('c-stop').value) || 0;
+
+    const maxRisk = account * (risk / 100);
+    document.getElementById('c-maxrisk-val').textContent = maxRisk > 0 ? `$${maxRisk.toFixed(2)}` : '—';
+
+    const dist = Math.abs(entry - stop);
+    document.getElementById('c-stopdist').textContent = dist > 0 ? dist.toFixed(4) : '—';
+
+    if (maxRisk > 0 && dist > 0) {
+      const size = Math.floor(maxRisk / dist);
+      document.getElementById('c-size').textContent = size > 0 ? size.toLocaleString() : '< 1';
+    } else {
+      document.getElementById('c-size').textContent = '—';
+    }
+  }
+
+  function showPanel(id) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('panel-' + id).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  function toggleTF(id) {
+    const el = document.getElementById(id);
+    el.classList.toggle('open');
+  }
+
+  buildChecklist();
+  calcPosition();
+</script>
+
+</body>
+</html>
